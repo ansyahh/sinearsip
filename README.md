@@ -6,7 +6,7 @@
 
 SineArsip adalah katalog film untuk mencari tontonan, melihat trailer dan rating, serta menelusuri karya para aktor dari tahun ke tahun.
 
-[Demo di Vercel](https://layarkaca22.vercel.app)
+[Demo di Vercel](https://sinearsip.vercel.app)
 
 ## Fitur
 
