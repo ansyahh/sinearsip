@@ -3,23 +3,14 @@ import { Link } from 'react-router-dom';
 import { FiBookmark } from 'react-icons/fi';
 import { AiFillStar } from 'react-icons/ai';
 import { movieImage } from '../tmdb';
+import { useBookmark } from '../useBookmark';
 import noImage from '../assets/images/no-image.jpg';
 
 export default function Moviecard({ movie, onRemove }) {
-  const [bookmarked, setBookmarked] = useState(() => localStorage.getItem(movie.id) !== null);
+  const [bookmarked, toggleBookmark] = useBookmark(movie, onRemove);
   const title = movie.title || movie.name;
   const year = (movie.release_date || movie.first_air_date)?.slice(0, 4);
   const rating = movie.vote_average;
-
-  function toggleBookmark() {
-    if (bookmarked) {
-      localStorage.removeItem(movie.id);
-      onRemove?.(movie.id);
-    } else {
-      localStorage.setItem(movie.id, JSON.stringify(movie));
-    }
-    setBookmarked(!bookmarked);
-  }
 
   return (
     <article className="movie-card">

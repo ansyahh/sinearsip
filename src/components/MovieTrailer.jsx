@@ -25,10 +25,9 @@ async function findTrailer(id, originalLanguage, signal) {
   }
 }
 
-export default function MovieTrailer({ movie }) {
+export default function MovieTrailer({ movie, showPlayer, setShowPlayer }) {
   const playerId = useId();
   const [result, setResult] = useState(null);
-  const [showPlayer, setShowPlayer] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -46,8 +45,8 @@ export default function MovieTrailer({ movie }) {
   const video = result?.video;
 
   return (
-    <section className="trailer-section">
-      <h2 className="section-title">Trailer</h2>
+    <section className="trailer-section" id="movie-trailer" tabIndex={-1} aria-labelledby="trailer-heading">
+      <h2 className="section-title" id="trailer-heading">Trailer</h2>
       <div className="trailer-panel">
         {!result && <p role="status">Loading trailer…</p>}
         {result?.error && (
