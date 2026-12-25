@@ -34,8 +34,8 @@ function MoviePlayer({ id }) {
   return (
     <section className="site-width subpage">
       <Helmet><title>{title || 'Movie player'} | SineArsip</title></Helmet>
-      <Link className="back-link" to={'/moviedetail/' + encodeURIComponent(id)}>
-        <FiArrowLeft aria-hidden="true" /> Movie details
+      <Link className="back-link" to={classic ? '/classics' : '/moviedetail/' + encodeURIComponent(id)}>
+        <FiArrowLeft aria-hidden="true" /> {classic ? 'Classic films' : 'Movie details'}
       </Link>
       {classic && <Link to="/classics" className="player-classics-link">Browse classics</Link>}
       <h1 className="section-title">{title || 'Movie player'}</h1>
@@ -56,8 +56,8 @@ function MoviePlayer({ id }) {
       {videoError && <p className="catalog-status" role="status">The video couldn’t load.</p>}
       {classic ? (
         <p className="player-credit">
-          Public-domain silent film ·{' '}
-          <a href={classic.source} target="_blank" rel="noreferrer">Source and rights on Wikimedia Commons</a>
+          {classic.credit || 'Public-domain silent film'} ·{' '}
+          <a href={classic.source} target="_blank" rel="noreferrer">{classic.sourceLabel || 'Source and rights on Wikimedia Commons'}</a>
         </p>
       ) : <WatchProviders movieId={id} />}
     </section>

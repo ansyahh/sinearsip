@@ -13,10 +13,10 @@ export default function Moviecard({ movie, onRemove, showPlay = false }) {
 
   return (
     <article className="movie-card">
-      <Link className="movie-link" to={'/moviedetail/' + movie.id}>
+      <Link className="movie-link" to={(showPlay ? '/player/' : '/moviedetail/') + movie.id}>
         <div className="movie-poster">
           <img
-            src={movieImage(movie.poster_path, 'w342') || noImage}
+            src={movie.poster_url || movieImage(movie.poster_path, 'w342') || noImage}
             alt=""
             loading="lazy"
             onError={(event) => {

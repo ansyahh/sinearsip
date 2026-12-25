@@ -1,5 +1,27 @@
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 const media = 'https://upload.wikimedia.org/wikipedia/commons/';
+const archive = 'https://archive.org/download/';
+const archiveDetails = 'https://archive.org/details/';
+const archivePoster = 'https://archive.org/services/img/';
+
+// Full-length public-domain features hosted by the Internet Archive.
+// Each item's metadata carries a public-domain license mark.
+const archiveFilms = [
+  ['pd-his-girl-friday', 'His Girl Friday', '1940-01-18', 'his_girl_friday'],
+  ['pd-meet-john-doe', 'Meet John Doe', '1941-05-03', 'meet_john_doe'],
+  ['pd-suddenly', 'Suddenly', '1954-10-07', 'suddenly'],
+  ['pd-house-on-haunted-hill', 'House on Haunted Hill', '1959-02-17', 'house_on_haunted_hill'],
+  ['pd-carnival-of-souls', 'Carnival of Souls', '1962-09-26', 'carnival_of_souls'],
+].map(([id, title, release_date, item]) => ({
+  id,
+  title,
+  release_date,
+  poster_url: archivePoster + item,
+  source: archiveDetails + item,
+  sourceLabel: 'Source and rights on Internet Archive',
+  credit: 'Public-domain feature film',
+  video: archive + item + '/' + item + '.mp4',
+}));
 
 // Each entry uses a specific, checked copy with no audio track.
 export const classicFilms = [
@@ -27,6 +49,7 @@ export const classicFilms = [
     source: commons + 'L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat%2C_Complete.webm',
     video: media + '6/67/L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat%2C_Complete.webm',
   },
+  ...archiveFilms,
 ];
 
 export function getClassicFilm(movieId) {

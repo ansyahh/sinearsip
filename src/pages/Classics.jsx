@@ -8,7 +8,7 @@ export default function Classics() {
     <section className="site-width subpage catalog">
       <Helmet><title>SineArsip | Classics</title></Helmet>
       <Header>Classic films</Header>
-      <p className="classics-intro">Public-domain silent films you can watch on SineArsip.</p>
+      <p className="classics-intro">Public-domain films you can watch in full on SineArsip.</p>
       <div className="movie-grid">
         {classicFilms.map((movie) => (
           <Moviecard key={movie.id} movie={movie} showPlay />
