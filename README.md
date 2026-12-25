@@ -31,6 +31,12 @@ Buka alamat lokal yang ditampilkan Vite. Jalankan `npm run build` untuk menghasi
 
 Hubungkan repositori GitHub ini ke proyek Vercel dengan preset **Vite** dan pilih `main` sebagai branch Production. Tambahkan `VITE_API_KEY` pada pengaturan environment **Production** sebelum build. Konfigurasi `vercel.json` meneruskan URL seperti `/actor/6193` dan `/moviedetail/27205` ke React Router.
 
+## Menambahkan film ke pemutar
+
+Tambahkan ID film TMDB dan URL video langsung ke objek `movieSources` di [`src/movies.js`](src/movies.js). Gunakan URL HTTPS dari penyimpanan video yang kamu kelola atau path lokal seperti `/films/contoh.mp4` untuk aset di `public/films/`. Browser memerlukan format yang didukung, seperti MP4 atau WebM. Tambahkan hanya film yang lisensinya mengizinkan penayangan di SineArsip.
+
+Film yang punya sumber akan menampilkan tombol **Watch movie** pada halaman detail. Film lain tetap menampilkan opsi penyedia di Indonesia jika tersedia.
+
 ## Teknologi dan sumber data
 
 SineArsip memakai React, React Router, Vite, dan CSS. Metadata film dan pemeran diambil dari [TMDB](https://www.themoviedb.org/). Data ketersediaan tontonan disediakan oleh [JustWatch](https://www.justwatch.com/id) melalui TMDB. Trailer diputar melalui YouTube.

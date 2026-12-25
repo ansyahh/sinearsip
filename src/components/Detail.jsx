@@ -5,6 +5,7 @@ import { AiFillStar } from 'react-icons/ai';
 import { Helmet } from 'react-helmet';
 import { fetchTmdb, movieImage } from '../tmdb';
 import { useBookmark } from '../useBookmark';
+import { getMovieSource } from '../movies';
 import MovieTrailer from './MovieTrailer';
 import WatchProviders from './WatchProviders';
 import noImage from '../assets/images/no-image.jpg';
@@ -36,6 +37,7 @@ function formatRuntime(minutes) {
 
 function MovieSummary({ movie, crew, onPlayTrailer }) {
   const [bookmarked, toggleBookmark] = useBookmark(movie);
+  const canPlay = Boolean(getMovieSource(movie.id));
   const poster = movieImage(movie.poster_path);
   const backdrop = movieImage(movie.backdrop_path, 'w1280') || poster;
   const releaseDate = new Date(movie.release_date);
@@ -69,9 +71,15 @@ function MovieSummary({ movie, crew, onPlayTrailer }) {
             if (!event.currentTarget.src.endsWith(noImage)) event.currentTarget.src = noImage;
           }}
         />
-        <a className="detail-watch-link" href="#watch-heading">
-          Where to watch <FiArrowDownRight aria-hidden="true" />
-        </a>
+        {canPlay ? (
+          <Link className="detail-watch-link" to={'/player/' + movie.id}>
+            Watch movie <FiPlay aria-hidden="true" />
+          </Link>
+        ) : (
+          <a className="detail-watch-link" href="#watch-heading">
+            Where to watch <FiArrowDownRight aria-hidden="true" />
+          </a>
+        )}
       </figure>
 
       <div className="movie-detail-content">
