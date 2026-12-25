@@ -4,6 +4,7 @@ const links = [
   { to: '/', label: 'Discover' },
   { to: '/trending', label: 'Trending' },
   { to: '/upcoming', label: 'Upcoming' },
+  { to: '/classics', label: 'Classics' },
   { to: '/favorite', label: 'Watchlist' },
 ];
 

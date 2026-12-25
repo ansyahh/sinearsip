@@ -7,6 +7,7 @@ import Upcoming from './pages/Upcoming';
 import Favorite from './pages/Favoritepage';
 import Player from './pages/Player';
 import Actor from './pages/Actor';
+import Classics from './pages/Classics';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/upcoming" element={<Upcoming />} />
           <Route path="/moviedetail/:id" element={<Detail />} />
           <Route path="/actor/:id" element={<Actor />} />
+          <Route path="/classics" element={<Classics />} />
           <Route path="/favorite" element={<Favorite />} />
           <Route path="/player/:id/:title" element={<Player />} />
           <Route path="/player/:id" element={<Player />} />

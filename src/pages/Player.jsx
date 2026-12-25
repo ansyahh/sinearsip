@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 import { Helmet } from 'react-helmet';
 import WatchProviders from '../components/WatchProviders';
-import { getMovieSource } from '../movies';
+import { getClassicFilm, getMovieSource } from '../movies';
 import { fetchTmdb } from '../tmdb';
 
 export default function Player() {
@@ -12,21 +12,24 @@ export default function Player() {
 }
 
 function MoviePlayer({ id }) {
-  const [title, setTitle] = useState('');
+  const classic = getClassicFilm(id);
+  const [movieTitle, setMovieTitle] = useState('');
   const [videoError, setVideoError] = useState(false);
   const source = getMovieSource(id);
+  const title = classic?.title || movieTitle;
 
   useEffect(() => {
-    const controller = new AbortController();
     window.scrollTo(0, 0);
+    if (classic) return;
+    const controller = new AbortController();
 
     fetchTmdb('/movie/' + encodeURIComponent(id), {}, controller.signal)
       .then((movie) => {
-        if (!controller.signal.aborted) setTitle(movie.title);
+        if (!controller.signal.aborted) setMovieTitle(movie.title);
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [id]);
+  }, [classic, id]);
 
   return (
     <section className="site-width subpage">
@@ -34,6 +37,7 @@ function MoviePlayer({ id }) {
       <Link className="back-link" to={'/moviedetail/' + encodeURIComponent(id)}>
         <FiArrowLeft aria-hidden="true" /> Movie details
       </Link>
+      {classic && <Link to="/classics" className="player-classics-link">Browse classics</Link>}
       <h1 className="section-title">{title || 'Movie player'}</h1>
 
       {source ? (
@@ -49,8 +53,13 @@ function MoviePlayer({ id }) {
       ) : (
         <p>This movie isn’t available to play on SineArsip.</p>
       )}
-      {videoError && <p className="catalog-status" role="status">The video couldn’t load. See other watch options below.</p>}
-      <WatchProviders movieId={id} />
+      {videoError && <p className="catalog-status" role="status">The video couldn’t load.</p>}
+      {classic ? (
+        <p className="player-credit">
+          Public-domain silent film ·{' '}
+          <a href={classic.source} target="_blank" rel="noreferrer">Source and rights on Wikimedia Commons</a>
+        </p>
+      ) : <WatchProviders movieId={id} />}
     </section>
   );
 }

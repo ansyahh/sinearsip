@@ -15,6 +15,7 @@ SineArsip adalah katalog film untuk mencari tontonan, melihat trailer dan rating
 - Detail film dengan sinopsis, rating, trailer YouTube, dan daftar pemeran.
 - Filmografi aktor dengan nama karakter, urutan tahun, dan navigasi per dekade.
 - Informasi layanan langganan, sewa, dan beli yang tersedia di Indonesia.
+- Koleksi Classics dengan film bisu domain publik yang diputar langsung. Sumber tiap versi tercantum di pemutar.
 - Watchlist tanpa akun yang disimpan di browser.
 
 ## Menjalankan secara lokal

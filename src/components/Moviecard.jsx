@@ -1,12 +1,11 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiBookmark } from 'react-icons/fi';
+import { FiBookmark, FiPlay } from 'react-icons/fi';
 import { AiFillStar } from 'react-icons/ai';
 import { movieImage } from '../tmdb';
 import { useBookmark } from '../useBookmark';
 import noImage from '../assets/images/no-image.jpg';
 
-export default function Moviecard({ movie, onRemove }) {
+export default function Moviecard({ movie, onRemove, showPlay = false }) {
   const [bookmarked, toggleBookmark] = useBookmark(movie, onRemove);
   const title = movie.title || movie.name;
   const year = (movie.release_date || movie.first_air_date)?.slice(0, 4);
@@ -44,6 +43,11 @@ export default function Moviecard({ movie, onRemove }) {
           </span>
         )}
       </div>
+      {showPlay && (
+        <Link className="button button-primary classic-play" to={'/player/' + movie.id} aria-label={'Watch movie: ' + title}>
+          <FiPlay aria-hidden="true" /> Watch movie
+        </Link>
+      )}
     </article>
   );
 }
